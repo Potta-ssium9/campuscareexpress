@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F5132" />
+  <meta name="description" content="CAMPUS CARE EXPRESS — Fast, discreet intimate & personal care delivery across UCC Campus." />
+  <title>CAMPUS CARE EXPRESS | UCC Campus Delivery</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button type="button" id="openMenuBtn" class="hamburger-btn" aria-label="Open menu and categories">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <a href="./" class="brand-link">
+          <img src="icon.png" alt="CAMPUS CARE EXPRESS icon" class="brand-icon" onerror="this.style.display='none'" />
+          <div class="brand-text">
+            <span class="brand-name">CAMPUS CARE EXPRESS</span>
+            <span class="brand-sub"><span class="pulse-dot"></span>UCC Campus • GH₵ 10 Delivery</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="search"
+          class="search-input"
+          placeholder="Search condoms, durex, postinor, lube, delay spray..."
+          aria-label="Search products"
+        />
+      </div>
+
+      <div class="header-actions">
+        <span id="headerAccountBadge" class="account-pill" style="display:none;"></span>
+        <button type="button" id="openCartBtn" class="cart-btn desktop-cart" aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span id="headerCartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3 Swinging / Rotational Banners -->
+    <section class="banner-section" aria-label="Featured banners">
+      <div class="banner-stage" id="bannerStage"></div>
+      <div class="banner-controls">
+        <button type="button" id="prevBannerBtn" class="banner-arrow" aria-label="Previous banner">‹</button>
+        <button type="button" id="nextBannerBtn" class="banner-arrow" aria-label="Next banner">›</button>
+        <div id="bannerDots" class="banner-dots"></div>
+      </div>
+    </section>
+
+    <!-- Store Highlights -->
+    <section class="info-strip" aria-label="Delivery highlights">
+      <div class="info-card">
+        <div>
+          <div class="info-label">Delivery Zone</div>
+          <div class="info-value">UCC Campus</div>
+        </div>
+        <span>📍</span>
+      </div>
+      <div class="info-card">
+        <div>
+          <div class="info-label">Flat Delivery Fee</div>
+          <div class="info-value">GH₵ 10.00</div>
+        </div>
+        <span>⚡</span>
+      </div>
+      <div class="info-card">
+        <div>
+          <div class="info-label">Packaging</div>
+          <div class="info-value">100% Plain &amp; Discreet</div>
+        </div>
+        <span>🔒</span>
+      </div>
+    </section>
+
+    <!-- Catalog Section (3 Items Per Row) -->
+    <section id="catalogSection" aria-label="Product catalog">
+      <div class="catalog-header">
+        <h2 class="section-title">Shop Catalog</h2>
+        <span id="catalogMeta" class="section-meta">45 items in All Items</span>
+      </div>
+
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Product categories"></div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- Footer Adapted for CAMPUS CARE EXPRESS -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CAMPUS CARE EXPRESS</div>
+        <p class="footer-desc">
+          Discreet intimate wellness, contraceptives, lubricants, and daily essentials delivered fast across UCC Campus with a flat GH₵ 10.00 delivery fee.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-heading">Get Help</div>
+        <ul class="footer-list">
+          <li><button type="button" onclick="scrollToCatalog()">Browse Catalog</button></li>
+          <li><button type="button" onclick="toggleRightDrawer(true)">View Bag &amp; Checkout</button></li>
+          <li><button type="button" onclick="toggleLeftDrawer(true)">Categories &amp; Account</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Top Categories</div>
+        <ul class="footer-list">
+          <li><button type="button" onclick="selectCategory('Condoms', false);scrollToCatalog();">Condoms</button></li>
+          <li><button type="button" onclick="selectCategory('Lubricants & Gels', false);scrollToCatalog();">Lubricants &amp; Gels</button></li>
+          <li><button type="button" onclick="selectCategory('Contraceptives', false);scrollToCatalog();">Contraceptives</button></li>
+          <li><button type="button" onclick="selectCategory('Intimate Care & Bundles', false);scrollToCatalog();">Intimate Care &amp; Bundles</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 CAMPUS CARE EXPRESS. All rights reserved.</span>
+      <div class="footer-legal">
+        <span>Discreet UCC Delivery</span>
+        <span>18+ Adults Only</span>
+        <span>GH₵ Pricing</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="drawerBackdrop" class="backdrop"></div>
+
+  <!-- Left Hamburger Drawer: Categories + Optional Sign In / Sign Up (Hidden on Landing Page) -->
+  <aside id="leftDrawer" class="drawer drawer-left" aria-label="Categories and optional account menu">
+    <div class="drawer-head">
+      <span class="drawer-title">CAMPUS CARE EXPRESS Menu</span>
+      <button type="button" id="closeLeftDrawerBtn" class="close-btn" aria-label="Close menu">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div>
+        <div class="drawer-section-title">Categories</div>
+        <div id="drawerCategoryList" class="drawer-cat-list"></div>
+      </div>
+
+      <div>
+        <div class="drawer-section-title">Optional Account (Sign In / Sign Up)</div>
+        <div id="accountPanel" class="account-box"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Cart & Checkout Drawer -->
+  <aside id="rightDrawer" class="drawer drawer-right" aria-label="Shopping bag and checkout">
+    <div class="drawer-head">
+      <span class="drawer-title">Your Bag • UCC Campus</span>
+      <button type="button" id="closeRightDrawerBtn" class="close-btn" aria-label="Close bag">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartItemsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+      <form id="checkoutForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="drawer-section-title" style="margin-bottom:0;">Delivery Details (UCC Campus)</div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="uccAreaSelect">UCC Campus Area / Hall</label>
+          <select id="uccAreaSelect" class="field-select">
+            <option value="Valco Hall">Valco Hall</option>
+            <option value="Casely Hayford Hall">Casely Hayford Hall</option>
+            <option value="Oguaa Hall">Oguaa Hall</option>
+            <option value="Adehye Hall">Adehye Hall</option>
+            <option value="Atlantic Hall">Atlantic Hall</option>
+            <option value="Kwame Nkrumah Hall">Kwame Nkrumah Hall</option>
+            <option value="Superannuation Hostel">Superannuation Hostel</option>
+            <option value="Valco Trust Hostel">Valco Trust Hostel</option>
+            <option value="Amamoma">Amamoma</option>
+            <option value="Kwaprow">Kwaprow</option>
+            <option value="Apewosika">Apewosika</option>
+            <option value="Old Site / New Site">Old Site / New Site</option>
+          </select>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="deliveryLandmark">Hostel Name / Room / Pickup Point</label>
+          <input id="deliveryLandmark" type="text" class="field-input" placeholder="e.g. Block B, Room 14 or Main Gate" required />
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="customerName">Your Name</label>
+          <input id="customerName" type="text" class="field-input" placeholder="Optional name" />
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="customerPhone">Phone / WhatsApp Number</label>
+          <input id="customerPhone" type="tel" class="field-input" placeholder="e.g. 0504311928" />
+        </div>
+
+        <div>
+          <span class="field-label">How Should We Reach You? (Text or Call)</span>
+          <div class="contact-choice-row" role="group" aria-label="Preferred contact method">
+            <button type="button" class="choice-pill active" data-method="Text (WhatsApp)">Text (WhatsApp)</button>
+            <button type="button" class="choice-pill" data-method="Call">Call</button>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="deliveryNotes">Discreet Delivery Note (Optional)</label>
+          <input id="deliveryNotes" type="text" class="field-input" placeholder="e.g. Plain bag please, call on arrival" />
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">GH₵ 0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>UCC Campus Delivery Fee</span>
+            <span id="cartDeliveryFee">GH₵ 10.00</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="cartGrandTotal">GH₵ 0.00</span>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Order on WhatsApp</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Mobile Floating Bag Dock -->
+  <button type="button" id="mobileCartDock" class="mobile-dock" aria-label="Open bag and checkout">
+    <span id="mobileDockText" style="font-weight:800;font-size:0.9rem;">View Bag (0)</span>
+    <span id="mobileDockTotal" style="font-weight:800;font-size:0.95rem;background:rgba(250,246,238,0.18);padding:4px 12px;border-radius:999px;">GH₵ 0.00</span>
+  </button>
+
+  <!-- Cookie-Style 18+ Pop-Up -->
+  <div id="ageCookieBanner" class="age-cookie-banner" role="dialog" aria-label="18+ Age Verification">
+    <p class="age-cookie-text">
+      <strong>18+ Age &amp; Cookie Notice:</strong> CAMPUS CARE EXPRESS is strictly for adults 18 and older. We use browser storage to keep your bag, optional sign-in, and delivery details ready.
+    </p>
+    <div class="age-cookie-actions">
+      <button type="button" id="acceptAgeBtn" class="age-accept-btn">I am 18+ • Accept</button>
+      <button type="button" id="declineAgeBtn" class="close-btn" style="width:auto;padding:0 12px;border-radius:999px;font-size:0.8rem;">Under 18</button>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
