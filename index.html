@@ -91,7 +91,7 @@
       </div>
     </section>
 
-    <!-- Catalog Section (3 Items Per Row) -->
+    <!-- Catalog Section -->
     <section id="catalogSection" aria-label="Product catalog">
       <div class="catalog-header">
         <h2 class="section-title">Shop Catalog</h2>
@@ -215,8 +215,8 @@
         <div>
           <span class="field-label">How Should We Reach You? (Text or Call)</span>
           <div class="contact-choice-row" role="group" aria-label="Preferred contact method">
-            <button type="button" class="choice-pill active" data-method="Text (WhatsApp)">Text (WhatsApp)</button>
-            <button type="button" class="choice-pill" data-method="Call">Call</button>
+            <button type="button" class="choice-pill active" data-method="Text (WhatsApp)">💬 Text (WhatsApp)</button>
+            <button type="button" class="choice-pill" data-method="Call">📞 Call</button>
           </div>
         </div>
 
@@ -247,9 +247,32 @@
 
   <!-- Mobile Floating Bag Dock -->
   <button type="button" id="mobileCartDock" class="mobile-dock" aria-label="Open bag and checkout">
-    <span id="mobileDockText" style="font-weight:800;font-size:0.9rem;">View Bag (0)</span>
-    <span id="mobileDockTotal" style="font-weight:800;font-size:0.95rem;background:rgba(250,246,238,0.18);padding:4px 12px;border-radius:999px;">GH₵ 0.00</span>
+    <span id="mobileDockText" style="font-weight:800;font-size:0.92rem;">View Bag (0)</span>
+    <span id="mobileDockTotal" style="font-weight:800;font-size:0.95rem;background:rgba(250,246,238,0.18);padding:5px 12px;border-radius:999px;">GH₵ 0.00</span>
   </button>
+
+  <!-- Android Install App Prompt -->
+  <div id="androidInstallBanner" class="install-banner" role="region" aria-label="Install app on Android">
+    <div class="install-copy">
+      <strong>📲 Install CAMPUS CARE EXPRESS</strong>
+      <span>Add the app to your Android home screen for faster UCC Campus ordering.</span>
+    </div>
+    <div class="install-actions">
+      <button type="button" id="androidInstallBtn" class="install-cta-btn">Install</button>
+      <button type="button" id="androidDismissBtn" class="install-dismiss-btn" aria-label="Dismiss install prompt">×</button>
+    </div>
+  </div>
+
+  <!-- iPhone / iOS Add to Home Screen Notification -->
+  <div id="iosInstallBanner" class="install-banner" role="region" aria-label="Add to Home Screen on iPhone">
+    <div class="install-copy">
+      <strong>🍎 Add CAMPUS CARE EXPRESS to Home Screen</strong>
+      <span>Tap <strong>Share</strong> (square with arrow) then choose <strong>Add to Home Screen</strong>.</span>
+    </div>
+    <div class="install-actions">
+      <button type="button" id="iosDismissBtn" class="install-dismiss-btn" aria-label="Dismiss iPhone tip">Got it</button>
+    </div>
+  </div>
 
   <!-- Cookie-Style 18+ Pop-Up -->
   <div id="ageCookieBanner" class="age-cookie-banner" role="dialog" aria-label="18+ Age Verification">
