@@ -2,7 +2,9 @@ const STORAGE_KEYS = {
   cart: "cce_cart_v1",
   auth: "cce_auth_v1",
   ageAccepted: "cce_age_18_accepted_v1",
-  lastDelivery: "cce_last_delivery_order_v1"
+  lastDelivery: "cce_last_delivery_order_v1",
+  androidDismissed: "cce_android_install_dismissed_v1",
+  iosDismissed: "cce_ios_install_dismissed_v1"
 };
 
 let state = {
@@ -16,6 +18,7 @@ let state = {
 };
 
 let bannerTimer = null;
+let deferredAndroidPrompt = null;
 
 function loadSavedState() {
   try {
@@ -85,6 +88,77 @@ function initAgeGate() {
 
   declineBtn?.addEventListener("click", () => {
     showToast("You must confirm you are 18+ to shop here.");
+  });
+}
+
+/* Android Install Prompt + iPhone Add to Home Screen Notification */
+function isIosSafariBrowser() {
+  const ua = window.navigator.userAgent.toLowerCase();
+  const isIos = /iphone|ipad|ipod/.test(ua);
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  return isIos && !isStandalone;
+}
+
+function initMobileInstallPrompts() {
+  const androidBanner = document.getElementById("androidInstallBanner");
+  const androidInstallBtn = document.getElementById("androidInstallBtn");
+  const androidDismissBtn = document.getElementById("androidDismissBtn");
+
+  const iosBanner = document.getElementById("iosInstallBanner");
+  const iosDismissBtn = document.getElementById("iosDismissBtn");
+
+  let androidDismissed = false;
+  let iosDismissed = false;
+  try {
+    androidDismissed = localStorage.getItem(STORAGE_KEYS.androidDismissed) === "true";
+    iosDismissed = localStorage.getItem(STORAGE_KEYS.iosDismissed) === "true";
+  } catch (_) {}
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredAndroidPrompt = e;
+    if (!androidDismissed && androidBanner) {
+      androidBanner.classList.add("show");
+    }
+  });
+
+  androidInstallBtn?.addEventListener("click", async () => {
+    if (!deferredAndroidPrompt) return;
+    deferredAndroidPrompt.prompt();
+    const choice = await deferredAndroidPrompt.userChoice;
+    deferredAndroidPrompt = null;
+    androidBanner?.classList.remove("show");
+    if (choice.outcome === "accepted") {
+      showToast("CAMPUS CARE EXPRESS installed");
+    }
+  });
+
+  androidDismissBtn?.addEventListener("click", () => {
+    androidBanner?.classList.remove("show");
+    try {
+      localStorage.setItem(STORAGE_KEYS.androidDismissed, "true");
+    } catch (_) {}
+  });
+
+  if (isIosSafariBrowser() && !iosDismissed && iosBanner) {
+    setTimeout(() => {
+      iosBanner.classList.add("show");
+    }, 1500);
+  }
+
+  iosDismissBtn?.addEventListener("click", () => {
+    iosBanner?.classList.remove("show");
+    try {
+      localStorage.setItem(STORAGE_KEYS.iosDismissed, "true");
+    } catch (_) {}
+  });
+
+  window.addEventListener("appinstalled", () => {
+    androidBanner?.classList.remove("show");
+    iosBanner?.classList.remove("show");
+    deferredAndroidPrompt = null;
   });
 }
 
@@ -183,7 +257,7 @@ function selectCategory(cat, closeDrawerAfter = false) {
   }
 }
 
-/* Products Grid (3 Per Row) */
+/* Products Grid */
 function getFilteredProducts() {
   const q = state.search.trim().toLowerCase();
   return PRODUCTS.filter((item) => {
@@ -478,27 +552,28 @@ function checkoutOnWhatsApp(event) {
     items: items.map(({ name, qty, lineTotal }) => ({ name, qty, lineTotal }))
   };
 
-  /* Saved ONLY at delivery/checkout submission */
   try {
     localStorage.setItem(STORAGE_KEYS.lastDelivery, JSON.stringify(deliveryRecord));
   } catch (_) {}
 
+  const contactEmoji = state.contactMethod === "Call" ? "📞" : "💬";
+
   const lines = [
-    `*${STORE_CONFIG.brandName}*`,
-    `Order Ref: *${orderId}*`,
-    `Location: *${STORE_CONFIG.location} — ${hallArea}*`,
-    `Landmark / Room: ${landmark}`,
-    `Customer: ${customerName} (${customerPhone})`,
-    `Preferred Contact: *${state.contactMethod}*`,
-    notes ? `Note: ${notes}` : "",
+    `🛍️ *${STORE_CONFIG.brandName}*`,
+    `🧾 Order Ref: *${orderId}*`,
+    `📍 Location: *${STORE_CONFIG.location} — ${hallArea}*`,
+    `🏠 Landmark / Room: ${landmark}`,
+    `👤 Customer: ${customerName} (${customerPhone})`,
+    `${contactEmoji} Preferred Contact: *${state.contactMethod}*`,
+    notes ? `📝 Note: ${notes}` : "",
     "",
-    "*Items:*",
-    ...items.map((i) => `• ${i.name} x${i.qty} — ${STORE_CONFIG.currency} ${i.lineTotal.toFixed(2)}`),
+    "📦 *Items:*",
+    ...items.map((i) => `• ${i.name} ×${i.qty} — ${STORE_CONFIG.currency} ${i.lineTotal.toFixed(2)}`),
     "",
-    `Subtotal: ${STORE_CONFIG.currency} ${subtotal.toFixed(2)}`,
-    `Delivery Fee: ${STORE_CONFIG.currency} ${STORE_CONFIG.deliveryFee.toFixed(2)}`,
-    `*Total: ${STORE_CONFIG.currency} ${total.toFixed(2)}*`,
-    "Packaging: Discreet / Unmarked"
+    `🧮 Subtotal: ${STORE_CONFIG.currency} ${subtotal.toFixed(2)}`,
+    `🚚 Delivery Fee: ${STORE_CONFIG.currency} ${STORE_CONFIG.deliveryFee.toFixed(2)}`,
+    `💳 *Total: ${STORE_CONFIG.currency} ${total.toFixed(2)}*`,
+    `🔒 Packaging: Discreet / Unmarked`
   ]
     .filter(Boolean)
     .join("\n");
@@ -545,6 +620,7 @@ function registerAppServiceWorker() {
 document.addEventListener("DOMContentLoaded", () => {
   loadSavedState();
   initAgeGate();
+  initMobileInstallPrompts();
   renderBanners();
   restartBannerTimer();
   renderCategories();
